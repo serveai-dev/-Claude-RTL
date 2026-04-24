@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>Claude RTL</title>
+    <style>
+        body {
+            width: 270px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            padding: 10px;
+            background-color: #F2F0E9;
+        }
+        h1 {
+            direction: ltr;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 34px;
+            height: 20px;
+            margin-top: 8px;
+            vertical-align: middle;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 20px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 12px;
+            width: 12px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #D97757;
+        }
+        input:checked + .slider:before {
+            transform: translateX(14px);
+        }
+        label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        /* Style for version display */
+        .version-display {
+            text-align: center;
+            margin-top: 12px;
+            padding-top: 8px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #999;
+            direction: ltr;
+        }
+    </style>
+</head>
+<body>
+    <h1>Claude RTL</h1>
+    <label>
+        <span>تفعيل الإضافة</span>
+        <label class="switch">
+            <input type="checkbox" id="extensionEnabled">
+            <span class="slider"></span>
+        </label>
+    </label>
+    <label>
+        <span>تفعيل في مربع الكتابة</span>
+        <label class="switch">
+            <input type="checkbox" id="inputBoxRTLEnabled">
+            <span class="slider"></span>
+        </label>
+    </label>
+    
+    <div class="version-display" id="versionDisplay">
+        Version: ...
+    </div>
+    
+    <script src="constants.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
